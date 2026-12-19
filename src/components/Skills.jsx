@@ -1,20 +1,17 @@
-import { skillGroups } from '../data/content.js';
-import Reveal from './Reveal.jsx';
+import { skills } from '../data/content.js';
 
 export default function Skills() {
   return (
-    <section className="section light" id="skills">
-      <div className="wrap">
-        <Reveal as="h2" className="section-title">Skills</Reveal>
-        <dl className="skill-list">
-          {skillGroups.map(g => (
-            <Reveal className="skill-row" key={g.title}>
-              <dt>{g.title}</dt>
-              <dd>{g.items.map((it, i) => <span key={it}>{it}{i < g.items.length - 1 && <i aria-hidden="true"> / </i>}</span>)}</dd>
-            </Reveal>
-          ))}
-        </dl>
-      </div>
+    <section className="section split" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h" className="h-md-title">Skills</h2>
+      <dl className="rows-dl bordered">
+        {skills.map(s => (
+          <div className="dl-row" key={s.k}>
+            <dt className="t-sm muted">{s.k}</dt>
+            <dd>{s.v}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

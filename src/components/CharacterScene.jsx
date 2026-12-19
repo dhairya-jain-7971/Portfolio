@@ -45,17 +45,17 @@ function makeScreen() {
     const l1 = shown.slice(0, line1).join('');
     const l2full = shown.slice(line1).join('');
     const l2 = l2full.replace(EYES, '');
-    ctx.fillStyle = '#F3EFE7';
+    ctx.fillStyle = '#FAFAFA';
     ctx.fillText(l1, 12, 84);
     const w2 = ctx.measureText(l2).width;
-    ctx.fillStyle = '#E47770';
+    ctx.fillStyle = '#2DD4BF';
     ctx.fillText(l2, 12, 124);
     if (l2full.includes(EYES)) {
       ctx.font = '30px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
       ctx.fillStyle = '#fff'; ctx.fillText(EYES, 16 + w2, 124);
     }
     if (Math.floor(t * 2.2) % 2 === 0) {
-      ctx.fillStyle = '#B9A0D0';
+      ctx.fillStyle = '#2DD4BF';
       const cx = typed <= line1 ? 12 + ctx.measureText(l1).width + 3 : (l2full.includes(EYES) ? 16 + w2 + 40 : 14 + w2);
       ctx.fillRect(cx, typed <= line1 ? 58 : 98, 5, 30);
     }
@@ -102,9 +102,8 @@ function makeKeys() {
   return t;
 }
 
-export default function CharacterScene() {
+export default function CharacterScene({ zoomRef }) {
   const mountRef = useRef(null);
-  const zoomRef = useRef(() => {});
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -125,9 +124,9 @@ export default function CharacterScene() {
     renderer.domElement.setAttribute('aria-label', '3D model of Dhairya coding at a laptop. Drag to rotate, use the buttons to zoom.');
     mount.appendChild(renderer.domElement);
 
-    // lights: warm key, lavender rim, soft coral kick
-    scene.add(new THREE.HemisphereLight(0xfff3ea, 0x2a1f3a, 0.9));
-    const key = new THREE.DirectionalLight(0xfff0e2, 2.4);
+    // lights: neutral key, cool rim, faint teal kick
+    scene.add(new THREE.HemisphereLight(0xf4f4f6, 0x18181b, 0.9));
+    const key = new THREE.DirectionalLight(0xfffaf2, 2.4);
     key.position.set(-20, 55, 45);
     key.castShadow = true;
     key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
@@ -135,8 +134,8 @@ export default function CharacterScene() {
     key.shadow.radius = 4;
     Object.assign(key.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 200 });
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xB9A0D0, 2.6); rim.position.set(-30, 30, -45); scene.add(rim);
-    const kick = new THREE.PointLight(0xE47770, 90, 70); kick.position.set(34, 6, 20); scene.add(kick);
+    const rim = new THREE.DirectionalLight(0xdfe6ee, 2.2); rim.position.set(-30, 30, -45); scene.add(rim);
+    const kick = new THREE.PointLight(0x2DD4BF, 45, 70); kick.position.set(34, 6, 20); scene.add(kick);
 
     const disposables = [];
     const track = (o) => { disposables.push(o); return o; };
@@ -323,7 +322,7 @@ export default function CharacterScene() {
     world.add(keys);
     const lid = new THREE.Group(); lid.position.set(17.6, 11.4, 0); lid.rotation.z = -0.16; world.add(lid);
     add(rbox(0.7, 8.8, 11.6, 0.3), M(COL.lapLid, { metalness: 0.5, roughness: 0.3 }), 0.35, 4.4, 0, lid);
-    const logo = new THREE.Mesh(track(new THREE.CircleGeometry(0.9, 24)), track(new THREE.MeshBasicMaterial({ color: '#B9A0D0' })));
+    const logo = new THREE.Mesh(track(new THREE.CircleGeometry(0.9, 24)), track(new THREE.MeshBasicMaterial({ color: '#2DD4BF' })));
     logo.rotation.y = Math.PI / 2; logo.position.set(0.72, 4.6, 0); lid.add(logo);
     const screen = makeScreen();
     const screenMesh = new THREE.Mesh(track(new THREE.PlaneGeometry(10.2, 7.4)), track(new THREE.MeshBasicMaterial({ map: screen.tex })));
@@ -426,13 +425,5 @@ export default function CharacterScene() {
     };
   }, []);
 
-  return (
-    <>
-      <div className="scene" ref={mountRef} />
-      <div className="zoom-ctl">
-        <button aria-label="Zoom in" onClick={() => zoomRef.current(0.8)}>+</button>
-        <button aria-label="Zoom out" onClick={() => zoomRef.current(1.25)}>−</button>
-      </div>
-    </>
-  );
+  return <div className="scene" ref={mountRef} />;
 }

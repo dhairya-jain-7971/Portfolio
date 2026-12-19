@@ -55,3 +55,9 @@ Full-stack and ML breadth in one student: ships end to end across web, backend a
 ## Accessibility & Inclusion
 
 No product-specific standard was stated. Defaults apply: keyboard operable, reduced-motion respected (already handled for the 3D scene and reveals), sound off by default, readable contrast on the black background.
+
+
+## Update: Obsidian Editorial (current direction)
+- Visual direction now follows the Stitch export the user supplied: one continuous near-black surface (#09090B), hairline rules (#27272A), off-white text, a single teal accent (#2DD4BF), Instrument Serif + Inter + Source Code Pro. This supersedes the earlier burgundy/cream and black/white/red palettes.
+- Dhairya is a third-year student. The hero shows the rendered portrait (public/portrait.jpg); the procedural Three.js character is an optional "Live 3D" view.
+- Project panels never show invented screenshots: a Screenshot tab appears only when `image` is set in src/data/content.js.
