@@ -1,17 +1,19 @@
 import { about } from '../data/content.js';
+import { useReveal } from '../hooks.js';
 
 export default function About() {
+  const [ref, rv] = useReveal();
   return (
-    <section className="section split" id="about" aria-labelledby="about-h">
-      <h2 id="about-h" className="h-md-title">About</h2>
-      <div className="stack-32">
-        <blockquote className="quote prose">“{about.quote}”</blockquote>
-        <p className="t-lg muted prose">{about.text}</p>
-        <dl className="rows-dl">
+    <section className={`about ink${rv}`} id="about" aria-labelledby="about-h" ref={ref}>
+      <h2 id="about-h" className="visually-hidden">About</h2>
+      <blockquote className="about-quote">“{about.quote}”</blockquote>
+      <div className="about-body">
+        <p className="about-text">{about.text}</p>
+        <dl className="ledger">
           {about.facts.map(f => (
-            <div className="dl-row" key={f.k}>
-              <dt className="t-sm muted">{f.k}</dt>
-              <dd className={f.accent ? 'accent tnum' : ''}>{f.v}</dd>
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd className={f.accent ? 'accent' : ''}>{f.v}</dd>
             </div>
           ))}
         </dl>

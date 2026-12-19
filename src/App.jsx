@@ -15,7 +15,7 @@ export default function App() {
     setSound(next);
   };
   return (
-    <main className="page">
+    <main>
       <Hero sound={sound} onToggleSound={toggleSound} />
       <Work />
       <About />

@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
-// One restrained entrance: fade + 14px rise, once. Skipped for reduced motion.
-export function useReveal() {
+// Reveal once when scrolled into view. Content is visible by default; the class only arms the
+// animation after mount, so nothing stays hidden if JS or IntersectionObserver is unavailable.
+export function useReveal(threshold = 0.15) {
   const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  const [state, setState] = useState('idle');
   useEffect(() => {
     const el = ref.current;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!el || reduce || !('IntersectionObserver' in window)) { setShown(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.12 });
+    if (!el || reduce || !('IntersectionObserver' in window)) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.9) return; // already on screen: leave it alone
+    setState('armed');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setState('in'); io.disconnect(); } }, { threshold });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  return [ref, shown];
+  }, [threshold]);
+  return [ref, state === 'idle' ? '' : state === 'armed' ? ' rv' : ' rv rv-in'];
 }

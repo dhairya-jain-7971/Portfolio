@@ -14,8 +14,8 @@ export default function CharacterModel({ zoomRef, onError }) {
     const small = window.innerWidth < 700;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-    const TARGET = new THREE.Vector3(0, 0.95, 0);
-    const HOME = new THREE.Vector3(1.2, 1.25, 4.9);
+    const TARGET = new THREE.Vector3(0, 0.88, 0);
+    const HOME = new THREE.Vector3(1.15, 1.55, 5.9);
     camera.position.copy(HOME);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -27,9 +27,26 @@ export default function CharacterModel({ zoomRef, onError }) {
     renderer.domElement.setAttribute('aria-label', '3D model of Dhairya Jain at a laptop. Drag to rotate, use the buttons to zoom.');
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x55555c, 1.7));
-    const key = new THREE.DirectionalLight(0xfff6ea, 1.6); key.position.set(3, 5, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xdfe9f0, 0.9); rim.position.set(-5, 3, -4); scene.add(rim);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene.add(new THREE.HemisphereLight(0xfff8ef, 0x3a3833, 1.45));
+    const key = new THREE.DirectionalLight(0xfff3e4, 1.9);
+    key.position.set(2.6, 5, 4.2);
+    key.castShadow = true;
+    key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -2, near: 0.5, far: 14 });
+    key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 6;
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xd8efe9, 1.1); rim.position.set(-4, 3.5, -4); scene.add(rim);
+    // the laptop screen lights the face a little
+    const screenGlow = new THREE.PointLight(0xcfeee6, 0.35, 1.6, 2); screenGlow.position.set(0, 0.72, 0.18); scene.add(screenGlow);
+
+    // desk: dark walnut slab the character sits at
+    const deskGeo = new THREE.BoxGeometry(12, 0.08, 4.5);
+    const deskMat = new THREE.MeshStandardMaterial({ color: 0x2b2621, roughness: 0.62, metalness: 0 });
+    const desk = new THREE.Mesh(deskGeo, deskMat);
+    desk.position.set(0, -0.045, 1.2); desk.receiveShadow = true; scene.add(desk);
 
     const group = new THREE.Group(); scene.add(group);
     let mat, geo;
@@ -53,6 +70,7 @@ export default function CharacterModel({ zoomRef, onError }) {
               .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pow(diffuseColor.rgb, vec3(2.2));\ndiffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uPortrait, vProjUv).rgb, smoothstep(0.15, 0.6, vColor.a));');
           };
           o.material = mat;
+          o.castShadow = true; o.receiveShadow = true;
         }
       });
       group.add(gltf.scene);
@@ -97,8 +115,14 @@ export default function CharacterModel({ zoomRef, onError }) {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(mount);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let touched = false;
-    controls.addEventListener('start', () => { touched = true; });
+    let dragging = false, follow = 0;
+    const onMove = (e) => {
+      const r = mount.getBoundingClientRect();
+      follow = THREE.MathUtils.clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    controls.addEventListener('end', () => { dragging = false; });
+    controls.addEventListener('start', () => { dragging = true; });
 
     const clock = new THREE.Clock();
     let raf, acc = 0;
@@ -110,10 +134,7 @@ export default function CharacterModel({ zoomRef, onError }) {
       if (!reduce) {
         group.scale.y = 1 + Math.sin(t * 1.7) * 0.004;
         group.rotation.z = Math.sin(t * 0.9) * 0.008;
-        if (!touched) {
-          const r = Math.hypot(HOME.x, HOME.z), a = Math.atan2(HOME.x, HOME.z) + Math.sin(t * 0.5) * 0.45;
-          camera.position.x = Math.sin(a) * r; camera.position.z = Math.cos(a) * r;
-        }
+        if (!dragging) group.rotation.y += (follow * 0.28 - group.rotation.y) * Math.min(1, dt * 2.5);
       }
       steam.forEach(sp => {
         const u = sp.userData;
@@ -134,7 +155,8 @@ export default function CharacterModel({ zoomRef, onError }) {
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect(); controls.dispose();
       steam.forEach(sp => sp.material.dispose()); steamTex.dispose();
-      geo?.dispose(); mat?.dispose(); portrait.dispose();
+      geo?.dispose(); mat?.dispose(); portrait.dispose(); deskGeo.dispose(); deskMat.dispose();
+      window.removeEventListener('pointermove', onMove);
       renderer.dispose(); renderer.domElement.remove();
     };
   }, [zoomRef, onError]);

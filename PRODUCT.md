@@ -61,3 +61,8 @@ No product-specific standard was stated. Defaults apply: keyboard operable, redu
 - Visual direction now follows the Stitch export the user supplied: one continuous near-black surface (#09090B), hairline rules (#27272A), off-white text, a single teal accent (#2DD4BF), Instrument Serif + Inter + Source Code Pro. This supersedes the earlier burgundy/cream and black/white/red palettes.
 - Dhairya is a third-year student. The hero shows the rendered portrait (public/portrait.jpg); the procedural Three.js character is an optional "Live 3D" view.
 - Project panels never show invented screenshots: a Screenshot tab appears only when `image` is set in src/data/content.js.
+
+## Update: premium editorial (current direction, supersedes Obsidian Editorial)
+- Palette: ink #101010, ivory #F3F0E9, muted teal #65B8A6, grey #92918D (on ink) / #5E5C57 (on ivory). Dark and light sections alternate deliberately.
+- Type: Instrument Serif (display) + Instrument Sans (text). No mono costume.
+- Project imagery must be genuine: README screens or captures of the real app. Captions say where each came from.

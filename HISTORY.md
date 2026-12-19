@@ -2,7 +2,10 @@
 
 How this portfolio got from a static page to what it is now. Newest first.
 
-## 19 Dec 2026: React rebuild, four redesigns, a real 3D character
+## 19 Dec 2026: React rebuild, five redesigns, a real 3D character
+
+**Premium editorial redesign (current).**
+Ink (`#101010`) and ivory (`#F3F0E9`) sections alternate on purpose, with muted teal (`#65B8A6`) as the one accent; Instrument Serif with Instrument Sans. Hero: stacked name, lede, CTAs, a facts strip, and the 3D character on a walnut desk with cast shadows, pointer-follow and a faded edge into the page. Work became two different case-study compositions built from real screens: Asha Awaaz phones from its README on a teal field (plus the live demo, asha-awaaz-seven.vercel.app), and Pay-pipeline screens captured from the app running locally in simulator mode (guardrails and the audit ledger). About is a large pull quote with a fact ledger, Skills a five-column index, Recognition large typographic rows, Contact a teal closing block. The brief's art.jpg / lavender-hair character was not used: art.jpg is no longer in the project and the jersey character was the latest explicit choice. Blinking and finger typing need a rigged model; see the GLB notes below.
 
 **3D model refined.**
 The mesh was smoothed (Taubin) and reduced to 90k faces (2.3 MB, down from 6.9 MB). The portrait is now painted onto the front per pixel in the shader, instead of per vertex, so the face and jersey are as sharp as the art; a per-vertex visibility weight keeps it off hidden and side surfaces. Model colours on the sides and back were colour-corrected and the teal rim light replaced with a neutral one. Still open: the back of the head is the model's guess, the mug is merged with the hand, no moving fingers.
@@ -34,7 +37,8 @@ The old static HTML/CSS/JS page became a React 18 + Vite + Three.js app with a G
 1. Black, white and a little red, with a pixel/voxel character.
 2. Minimal black and white with a smooth 3D character.
 3. Burgundy / cream / charcoal / lavender / coral editorial (UI generator brief).
-4. Obsidian Editorial from Stitch (current).
+4. Obsidian Editorial from Stitch.
+5. Premium editorial: ink / ivory / muted teal (current).
 
 ### Decisions worth remembering
 - Never fabricate achievements, projects, screenshots or metrics.
