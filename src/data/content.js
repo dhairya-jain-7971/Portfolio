@@ -23,11 +23,13 @@ export const about = {
 
 export const skills = [
   { k: 'Languages', items: ['Python', 'Java', 'JavaScript', 'SQL'] },
-  { k: 'Frontend & backend', items: ['React', 'HTML & CSS', 'PWA', 'Node.js', 'Express.js', 'FastAPI', 'Webhooks', 'Signed sessions'] },
-  { k: 'Databases & infrastructure', items: ['MongoDB', 'SQLite', 'IndexedDB', 'Docker Compose', 'Render', 'Vercel'] },
-  { k: 'AI / ML', items: ['Machine learning', 'LlamaIndex', 'LLM agents', 'Speech-to-text', 'ML certification, Apna College'] },
-  { k: 'Tools & fundamentals', items: ['Git & GitHub', 'Vitest', 'Figma', 'Razorpay APIs', 'DSA', 'OOP', 'DBMS', 'OS', 'Computer networks'] },
+  { k: 'Frontend', items: ['React', 'HTML5', 'CSS', 'PWA', 'Figma'] },
+  { k: 'Backend', items: ['Node.js', 'Express.js', 'FastAPI', 'Webhooks', 'Signed sessions'] },
+  { k: 'Databases & infra', items: ['MongoDB', 'SQLite', 'IndexedDB', 'Docker', 'Render', 'Vercel'] },
+  { k: 'AI / ML', items: ['Machine learning', 'LlamaIndex', 'LLM agents', 'Speech-to-text'], note: 'ML certification, Apna College' },
+  { k: 'Tools', items: ['Git', 'GitHub', 'Vitest', 'Razorpay'] },
 ];
+export const fundamentals = ['DSA', 'OOP', 'DBMS', 'Operating systems', 'Computer networks'];
 
 export const projects = [
   {
