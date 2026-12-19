@@ -6,7 +6,10 @@ export default function Hero() {
   return (
     <header className="hero ink" id="home">
       <DotField />
-      <h1 className="hero-name"><span>Dhairya</span> <em>Jain</em></h1>
+      <div className="hero-id">
+        <img className="hero-avatar" src="profile.webp" alt="Illustrated avatar of Dhairya Jain" width="560" height="560" fetchpriority="high" />
+        <h1 className="hero-name"><span>Dhairya</span> <em>Jain</em></h1>
+      </div>
       <div className="hero-side">
         <p className="hero-lede">I build software for the cases where things go wrong: no network, untrusted input, a model that guesses.</p>
         <p className="hero-sub">Software engineering and machine learning, from offline-first apps to agent systems with real guardrails.</p>
