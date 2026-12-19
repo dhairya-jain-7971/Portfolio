@@ -49,8 +49,8 @@ function AshaCase({ p }) {
         <figcaption>{p.shotNote}</figcaption>
       </figure>
       <div className="case-text">
-        <p className="case-cat">{p.category}</p>
         <h3 id="case-asha">{p.title}</h3>
+        <p className="case-cat">{p.category}</p>
         <p className="case-problem">{p.problem}</p>
         <Built p={p} />
         <Stack p={p} />
@@ -67,8 +67,8 @@ function PayCase({ p }) {
   return (
     <article className={`case case-pay${rv}`} ref={ref} aria-labelledby="case-pay">
       <div className="pay-head">
-        <p className="case-cat">{p.category}</p>
         <h3 id="case-pay">{p.title}</h3>
+        <p className="case-cat">{p.category}</p>
       </div>
       <figure className="pay-field">
         <img className="screen screen-main" src={main.src} alt={main.alt} width="1440" height="900" loading="lazy" />

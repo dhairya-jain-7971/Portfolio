@@ -96,7 +96,7 @@ img { display: block; max-width: 100%; height: auto; }
 .work .section-title { margin-bottom: 96px; max-width: 1400px; margin-inline: auto; }
 .case { max-width: 1400px; margin: 0 auto; }
 .case + .case { margin-top: 176px; }
-.case-cat { font-size: 14px; color: var(--grey-ivory); margin-bottom: 10px; }
+.case-cat { font: italic 400 22px/1.2 var(--serif); color: var(--teal-deep); margin: -12px 0 28px; }
 .case h3 { font: 400 clamp(44px, 5.4vw, 80px)/.95 var(--serif); letter-spacing: -.02em; margin-bottom: 28px; }
 .case-problem { font: 400 clamp(20px, 1.6vw, 23px)/1.4 var(--serif); max-width: 32em; }
 .case-block { margin-top: 32px; }
