@@ -1,0 +1,55 @@
+import { useEffect, useRef } from 'react';
+
+// A quiet field of dots behind the hero. Dots near the cursor drift away and light up in teal;
+// a slow wave moves across the rest. Static under reduced motion, paused when offscreen.
+export default function DotField() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1, dots = [], raf = 0, visible = true;
+    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+    const GAP = window.innerWidth < 700 ? 24 : 30;
+
+    const build = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y });
+    };
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12;
+      for (const d of dots) {
+        const dx = d.x - mouse.x, dy = d.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        const near = Math.max(0, 1 - dist / 180);
+        const wave = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d.x * 0.008 + d.y * 0.004 - t * 0.0009);
+        const push = near * near * 14;
+        const px = d.x + (dist ? (dx / dist) * push : 0), py = d.y + (dist ? (dy / dist) * push : 0);
+        const a = 0.07 + wave * 0.1 + near * 0.75;
+        ctx.fillStyle = near > 0.05 ? `rgba(101,184,166,${a})` : `rgba(236,234,227,${a * 0.9})`;
+        ctx.beginPath(); ctx.arc(px, py, 1.1 + near * 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    const loop = (t) => { raf = requestAnimationFrame(loop); if (visible) draw(t); };
+    const onMove = (e) => { const r = canvas.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top; };
+    const onLeave = () => { mouse.tx = -9999; mouse.ty = -9999; };
+
+    build();
+    const ro = new ResizeObserver(build); ro.observe(canvas);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(canvas);
+    if (reduce) draw(0); else raf = requestAnimationFrame(loop);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+      window.removeEventListener('pointermove', onMove); document.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+  return <canvas className="dotfield" ref={ref} aria-hidden="true" />;
+}

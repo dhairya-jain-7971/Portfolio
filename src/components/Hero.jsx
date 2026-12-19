@@ -1,9 +1,11 @@
 import { resume, email } from '../data/content.js';
 import { Arrow } from './Icons.jsx';
+import DotField from './DotField.jsx';
 
 export default function Hero() {
   return (
     <header className="hero ink" id="home">
+      <DotField />
       <h1 className="hero-name"><span>Dhairya</span> <em>Jain</em></h1>
       <div className="hero-side">
         <p className="hero-lede">I build software for the cases where things go wrong: no network, untrusted input, a model that guesses.</p>

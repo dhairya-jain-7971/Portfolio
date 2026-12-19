@@ -4,7 +4,10 @@ How this portfolio got from a static page to what it is now. Newest first.
 
 ## 19 Dec 2026: React rebuild, five redesigns, a 3D character (later removed)
 
-**Clean, all-dark, no 3D, no screenshots (current).**
+**Designed project cards and hero texture (current).**
+The bare text version felt empty, so design came back without screenshots or 3D: an interactive teal dot field behind the hero (moves away from the cursor), film grain over the page, and one wide card per project with a designed flow visual on the left and the description on the right. Asha Awaaz: the app's tagline "बोलो, लिख जाएगा", a live waveform and the README's example sentence split into extracted fields. Pay-pipeline: agent → policy → Razorpay diode with the app's default limits, and the hash-chained audit trail as linked blocks. Tech stacks are shown as logos (Simple Icons; drawn glyphs for LlamaIndex and IndexedDB) with name tooltips.
+
+**Clean, all-dark, no 3D, no screenshots.**
 On request, every screenshot, the 3D model (GLB, depth portrait, Three.js) and the typing-sound toggle that went with it were removed, and `three` was uninstalled. Backgrounds are now two dark greens (`#08110F` and `#0D1A18`) alternating by section, with ivory text and muted teal accents; Contact is dark too. The hero is purely typographic: a very large stacked name, a lede, CTAs, email and a facts strip. Projects are clean two-column case studies (title, category, links | problem, what I built, stack).
 
 **Premium editorial redesign (superseded the same day).**
