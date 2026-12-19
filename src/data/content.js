@@ -17,7 +17,13 @@ export const about = {
     { k: 'CGPA', v: '9.24', accent: true },
     { k: 'Looking for', v: 'SWE and ML internships' },
     { k: 'Speaks', v: 'English, Hindi' },
-  { k: 'Also', v: 'Discord and YouTube community management' },
+    { k: 'Also', v: 'Discord and YouTube community management' },
+  ],
+  // each line restates something the projects below actually do
+  pillars: [
+    { k: 'Reliability', v: 'Offline-first sync, idempotent payments, signed webhooks and tamper-evident audit logs.' },
+    { k: 'Intelligence', v: 'Speech-to-text and LLM agents, kept behind deterministic rules that a model cannot talk past.' },
+    { k: 'Engineering', v: 'End to end: React, Node, FastAPI, MongoDB and SQLite, containerised with Docker and tested with Vitest.' },
   ],
 };
 
@@ -56,6 +62,12 @@ export const projects = [
     ],
     stack: ['Python', 'FastAPI', 'LlamaIndex', 'SQLite', 'Razorpay'],
   },
+];
+
+export const reasons = [
+  { title: 'Software Engineering', text: 'SWE internships, backend systems and full-stack engineering.', subject: 'SWE internship' },
+  { title: 'AI / ML Engineering', text: 'Applied AI, intelligent products and agent-based systems.', subject: 'AI / ML role' },
+  { title: 'Building Together', text: 'Hackathons, open-source contributions and interesting side projects.', subject: 'Building something together' },
 ];
 
 export const achievements = [

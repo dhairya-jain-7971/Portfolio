@@ -37,11 +37,24 @@ const Drawn = {
   'Signed sessions': (<g {...line}><circle cx="8" cy="12" r="4" /><path d="M12 12h9M18 12v3M21 12v2" /></g>),
   'Machine learning': (<g {...line}><circle cx="5" cy="6" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="19" cy="18" r="2" /><path d="M6.7 7.1l3.6 3.8M6.7 16.9l3.6-3.8M13.7 10.9l3.6-3.8M13.7 13.1l3.6 3.8" /></g>),
   'LLM agents': (<g {...line}><rect x="4" y="7" width="16" height="12" rx="3" /><path d="M12 7V4M9 12v1.5M15 12v1.5M9.5 16h5" /></g>),
+  DSA: (<g {...line}><rect x="3" y="8" width="18" height="8" rx="1.5" /><path d="M9 8v8M15 8v8" /></g>),
+  OOP: (<g {...line}><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></g>),
+  DBMS: (<g {...line}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18M3 15h18M9.5 9.5V20" /></g>),
+  'Operating systems': (<g {...line}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 8.5h18M7 12.5l3 2.5-3 2.5M12.5 17.5H17" /></g>),
+  'Computer networks': (<g {...line}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9z" /></g>),
   'Speech-to-text': (<g {...line}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></g>),
 };
 
-export default function TechIcon({ name }) {
+export default function TechIcon({ name, labelled = false }) {
   const d = P[name];
+  if (labelled) return (
+    <span className="tech-chip">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+        {d ? <path d={d} /> : Drawn[name]}
+      </svg>
+      {name}
+    </span>
+  );
   return (
     <span className="tech" title={name}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">

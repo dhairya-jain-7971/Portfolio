@@ -18,3 +18,17 @@ export function useReveal(threshold = 0.15) {
   }, [threshold]);
   return [ref, state === 'idle' ? '' : state === 'armed' ? ' rv' : ' rv rv-in'];
 }
+
+// ' is-live' while the element is on screen, so looping visuals pause when scrolled away.
+export function useLive(threshold = 0.2) {
+  const ref = useRef(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return setLive(true);
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, live ? ' is-live' : ''];
+}

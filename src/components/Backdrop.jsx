@@ -27,6 +27,7 @@ export default function Backdrop() {
       <span className="aura aura-1" />
       <span className="aura aura-2" />
       <span className="aura aura-3" />
+      <span className="spot-glow" />
       <span className="spot-grid" />
     </div>
   );

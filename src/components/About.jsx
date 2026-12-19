@@ -6,8 +6,8 @@ export default function About() {
   return (
     <section className={`about ink${rv}`} id="about" aria-labelledby="about-h" ref={ref}>
       <h2 id="about-h" className="visually-hidden">About</h2>
-      <blockquote className="about-quote">“{about.quote}”</blockquote>
-      <div className="about-body">
+      <blockquote className="about-quote" data-r>“{about.quote}”</blockquote>
+      <div className="about-body" data-r style={{ '--r': 1 }}>
         <p className="about-text">{about.text}</p>
         <dl className="ledger">
           {about.facts.map(f => (
@@ -18,6 +18,14 @@ export default function About() {
           ))}
         </dl>
       </div>
+      <ul className="pillars" aria-label="How I work">
+        {about.pillars.map((p, i) => (
+          <li key={p.k} data-r style={{ '--r': i + 2 }}>
+            <h3>{p.k}</h3>
+            <p>{p.v}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
