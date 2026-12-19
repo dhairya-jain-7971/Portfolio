@@ -11,3 +11,8 @@ Resume Dhairya.pdf
 stitch_dhairya_jain_developer_portfolio/
 stitch_dhairya_jain_developer_portfolio.zip
 character_turnaround_reference.jpeg
+
+# local environment (keep secrets out of git)
+.env
+.env.local
+.env.*.local
