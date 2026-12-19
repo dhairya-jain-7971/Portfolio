@@ -177,13 +177,16 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-ev
 .tk-p { color: #8A8A86; }
 
 /* ---------- recognition ---------- */
-.recognition { padding: 160px var(--gutter); }
-.recognition .section-title { color: var(--grey); font-size: clamp(28px, 2.6vw, 36px); margin-bottom: 56px; }
-.rec-list li { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: baseline; gap: 24px; padding: 28px 0; border-top: 1px solid var(--rule-ink); }
-.rec-list li:last-child { border-bottom: 1px solid var(--rule-ink); }
-.rec-title { font: 400 clamp(44px, 6.4vw, 96px)/1 var(--serif); letter-spacing: -.025em; }
-.rec-detail { font-size: 17px; color: var(--teal); }
-.away { margin-top: 40px; color: var(--grey); font-size: 15px; }
+.recognition { padding: 128px var(--gutter) 120px; }
+.recognition .section-title { margin-bottom: 56px; }
+.rec-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 920px; }
+.rec-card { border: 1px solid var(--rule-ink); border-radius: 16px; background: #141414; padding: 28px 30px 30px; font-family: var(--mono); transition: transform .4s var(--out), border-color .4s var(--out); }
+.rec-card:hover { transform: translateY(-4px); border-color: rgba(101, 184, 166, .45); }
+.rec-icon { color: var(--teal); margin-bottom: 22px; }
+.rec-card h3 { font: 600 20px/1.25 var(--mono); letter-spacing: -.02em; }
+.rec-card p { font-size: 14px; color: var(--teal); margin-top: 8px; }
+.rec-card p::before { content: "// "; color: var(--grey); }
+.away { margin-top: 32px; color: var(--grey); font-size: 15px; }
 
 /* ---------- contact ---------- */
 .contact { background: var(--ink-2); color: var(--ivory); padding: 144px var(--gutter) 96px; border-top: 1px solid var(--rule-ink); }
@@ -215,7 +218,7 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-ev
   .editor-code { font-size: 13px; line-height: 1.8; }
   .ln { grid-template-columns: 38px 1fr; }
   .ln-no { padding-right: 12px; }
-  .rec-list li { grid-template-columns: 1fr; gap: 6px; }
+  .rec-cards { grid-template-columns: 1fr; }
   .wave { gap: 3px; } .wave i:nth-child(n+29) { display: none; }
   .viz { height: auto; min-height: 340px; padding: 32px 16px; }
   .card-body { padding: 28px 22px 28px; }
