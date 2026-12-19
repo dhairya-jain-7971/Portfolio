@@ -1,10 +1,13 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { resume, email } from '../data/content.js';
 
 const PortraitScene = lazy(() => import('./PortraitScene.jsx'));
+const CharacterModel = lazy(() => import('./CharacterModel.jsx'));
 
 export default function Hero({ sound, onToggleSound }) {
   const zoomRef = useRef(() => {});
+  const [noModel, setNoModel] = useState(false);
+  const onModelError = useCallback(() => setNoModel(true), []);
   const zoom = (f) => zoomRef.current(f);
   return (
     <header className="hero" id="home">
@@ -29,7 +32,7 @@ export default function Hero({ sound, onToggleSound }) {
         </div>
         <div className="stage-view">
           <Suspense fallback={<div className="scene-loading mono">Loading 3D…</div>}>
-            <PortraitScene zoomRef={zoomRef} />
+            {noModel ? <PortraitScene zoomRef={zoomRef} /> : <CharacterModel zoomRef={zoomRef} onError={onModelError} />}
           </Suspense>
         </div>
         <div className="stage-bar">
