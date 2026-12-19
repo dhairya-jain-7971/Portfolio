@@ -2,20 +2,12 @@ import { lazy, Suspense, useRef, useState } from 'react';
 import { resume, email } from '../data/content.js';
 
 const CharacterScene = lazy(() => import('./CharacterScene.jsx'));
+const PortraitScene = lazy(() => import('./PortraitScene.jsx'));
 
 export default function Hero({ sound, onToggleSound }) {
   const zoomRef = useRef(() => {});
   const [live, setLive] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0, s: 1 });
-  const onMove = (e) => {
-    if (live) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    setTilt(t => ({ ...t, y: +(((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2), x: +(-((e.clientY - r.top) / r.height - 0.5) * 7).toFixed(2) }));
-  };
-  const zoom = (f) => {
-    if (live) { zoomRef.current(f); return; }
-    setTilt(t => ({ ...t, s: Math.min(1.3, Math.max(0.85, +(t.s + (f < 1 ? 0.1 : -0.1)).toFixed(2))) }));
-  };
+  const zoom = (f) => zoomRef.current(f);
   return (
     <header className="hero" id="home">
       <div className="hero-copy">
@@ -37,21 +29,13 @@ export default function Hero({ sound, onToggleSound }) {
           <span>THREE.JS · INTERACTIVE</span>
           <span>“What you trynna stalk 👀”</span>
         </div>
-        <div className="stage-view" onMouseMove={onMove} onMouseLeave={() => setTilt(t => ({ ...t, x: 0, y: 0 }))}>
-          {live ? (
-            <Suspense fallback={<div className="scene-loading mono">Loading 3D…</div>}>
-              <CharacterScene zoomRef={zoomRef} />
-            </Suspense>
-          ) : (
-            <img
-              className="portrait" src="portrait.jpg" width="896" height="1200" draggable="false"
-              alt="Stylised 3D portrait of Dhairya Jain with round glasses and a white football jersey with teal shoulder stripes, seated at a desk with a laptop and a steaming mug"
-              style={{ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${tilt.s})` }}
-            />
-          )}
+        <div className="stage-view">
+          <Suspense fallback={<div className="scene-loading mono">Loading 3D…</div>}>
+            {live ? <CharacterScene key="scene" zoomRef={zoomRef} /> : <PortraitScene key="portrait" zoomRef={zoomRef} />}
+          </Suspense>
         </div>
         <div className="stage-bar">
-          <span className="mono muted">{live ? 'Drag to rotate' : 'Move to tilt'}</span>
+          <span className="mono muted">Drag to rotate · double-click to reset</span>
           <div className="stage-ctl">
             <button
               type="button"
@@ -63,7 +47,7 @@ export default function Hero({ sound, onToggleSound }) {
               <span className="mono">{sound ? 'Typing sound on' : 'Typing sound off'}</span>
             </button>
             <button type="button" className="ctl" aria-pressed={live} onClick={() => setLive(v => !v)}>
-              <span className="mono">{live ? 'Portrait' : 'Live 3D'}</span>
+              <span className="mono">{live ? 'Portrait' : 'Typing scene'}</span>
             </button>
             <button type="button" className="ctl icon" aria-label="Zoom in" onClick={() => zoom(0.8)}>+</button>
             <button type="button" className="ctl icon" aria-label="Zoom out" onClick={() => zoom(1.25)}>−</button>

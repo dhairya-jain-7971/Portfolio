@@ -145,3 +145,11 @@ em { font-style: italic; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.repo { display: inline-flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; transition: color .2s var(--ease); }
+.repo:hover { color: var(--teal); }
+.repo .arr { transition: transform .2s var(--ease); }
+.repo:hover .arr { transform: translateX(4px); }
+.spec li.repo-li { color: var(--fg); }
+.shot { display: flex; flex-direction: column; gap: 16px; }
+.shot img { flex: 1; min-height: 0; }
