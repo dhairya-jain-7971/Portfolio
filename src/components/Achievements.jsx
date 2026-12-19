@@ -1,16 +1,22 @@
-import { achievements, beyond } from '../data/content.js';
+import { achievements } from '../data/content.js';
+import Reveal from './Reveal.jsx';
 
 export default function Achievements() {
   return (
-    <section className="section" id="achievements">
-      <div className="wrap split">
-        <h2 className="section-title">Recognition</h2>
-        <div>
-          <dl className="rows">
-            {achievements.map(a => (<div key={a.title}><dt>{a.title}</dt><dd>{a.detail}</dd></div>))}
-          </dl>
-          <p className="beyond">Away from the keyboard: {beyond.charAt(0).toLowerCase() + beyond.slice(1)}</p>
-        </div>
+    <section className="section dark" id="achievements">
+      <div className="wrap">
+        <Reveal as="h2" className="section-title">Recognition</Reveal>
+        <ol className="timeline">
+          {achievements.map((a, i) => (
+            <Reveal as="li" className="t-item" key={a.title}>
+              <span className="t-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{a.title}</h3>
+                <p>{a.detail}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

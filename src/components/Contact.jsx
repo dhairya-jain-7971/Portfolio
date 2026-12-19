@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <section className="section contact" id="contact">
       <div className="wrap">
-        <h2 className="contact-title">Let’s talk.</h2>
+        <h2>Let’s build something.</h2>
         <p className="contact-sub">Internships, projects, or a hackathon team that needs one more person.</p>
         <a className="mail" href={`mailto:${email}`}>{email}</a>
         <ul className="contact-links">
