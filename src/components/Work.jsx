@@ -8,7 +8,7 @@ const visuals = { asha: AshaVisual, pay: PayVisual };
 export default function Work() {
   return (
     <section className="work ivory" id="work" aria-labelledby="work-h">
-      <h2 id="work-h" className="section-title">Selected work</h2>
+      <h2 id="work-h" className="section-title">Featured Projects</h2>
       <div className="cards">
         {projects.map(p => {
           const Visual = visuals[p.id];
