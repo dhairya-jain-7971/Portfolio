@@ -15,7 +15,6 @@ const Alert = () => (
   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6.2" /><path d="M8 4.8v3.6M8 11.2v.01" /></svg>
 );
 
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function MessageForm() {
@@ -31,20 +30,14 @@ function MessageForm() {
     const message = String(data.get('message') || '').trim();
     if (!name || !from || !message) return setStatus({ state: 'error', msg: 'Please fill in your name, email and message.' });
     if (!EMAIL_RE.test(from)) return setStatus({ state: 'error', msg: 'That email address doesn’t look right.' });
-    if (!ACCESS_KEY) return setStatus({ state: 'error', msg: `The form isn’t configured yet. Please email ${email} directly.` });
 
     setStatus({ state: 'sending', msg: '' });
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      // our own serverless function holds the Web3Forms key (api/contact.js); the browser never sees it
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `Portfolio message from ${name}`,
-          from_name: 'Dhairya Jain Portfolio',
-          name, email: from, message,
-          botcheck: false,
-        }),
+        body: JSON.stringify({ name, email: from, message }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.message || `Request failed (${res.status})`);
