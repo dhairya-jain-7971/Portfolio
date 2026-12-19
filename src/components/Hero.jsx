@@ -1,12 +1,10 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { resume, email } from '../data/content.js';
 
-const CharacterScene = lazy(() => import('./CharacterScene.jsx'));
 const PortraitScene = lazy(() => import('./PortraitScene.jsx'));
 
 export default function Hero({ sound, onToggleSound }) {
   const zoomRef = useRef(() => {});
-  const [live, setLive] = useState(false);
   const zoom = (f) => zoomRef.current(f);
   return (
     <header className="hero" id="home">
@@ -31,7 +29,7 @@ export default function Hero({ sound, onToggleSound }) {
         </div>
         <div className="stage-view">
           <Suspense fallback={<div className="scene-loading mono">Loading 3D…</div>}>
-            {live ? <CharacterScene key="scene" zoomRef={zoomRef} /> : <PortraitScene key="portrait" zoomRef={zoomRef} />}
+            <PortraitScene zoomRef={zoomRef} />
           </Suspense>
         </div>
         <div className="stage-bar">
@@ -45,9 +43,6 @@ export default function Hero({ sound, onToggleSound }) {
             >
               <span className="eq" aria-hidden="true"><i /><i /><i /></span>
               <span className="mono">{sound ? 'Typing sound on' : 'Typing sound off'}</span>
-            </button>
-            <button type="button" className="ctl" aria-pressed={live} onClick={() => setLive(v => !v)}>
-              <span className="mono">{live ? 'Portrait' : 'Typing scene'}</span>
             </button>
             <button type="button" className="ctl icon" aria-label="Zoom in" onClick={() => zoom(0.8)}>+</button>
             <button type="button" className="ctl icon" aria-label="Zoom out" onClick={() => zoom(1.25)}>−</button>

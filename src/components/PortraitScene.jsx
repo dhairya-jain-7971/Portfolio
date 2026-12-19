@@ -1,19 +1,23 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { click } from '../typingSound.js';
 
 // The portrait as a real 3D surface: a dense plane displaced by a depth map estimated from the
 // portrait, textured with the portrait itself. Orbit, zoom and reset work like any 3D scene.
 const W = 17.92, H = 24, DEPTH = 7;
 
 const vert = /* glsl */`
-  uniform sampler2D uDepth; uniform float uScale;
+  uniform sampler2D uDepth; uniform float uScale; uniform float uTime;
   varying vec2 vUv; varying float vD;
   void main() {
     vUv = uv;
     float d = texture2D(uDepth, uv).r;
     vD = d;
     vec3 p = position; p.z += (d - 0.06) * uScale;
+    float body = smoothstep(0.10, 0.28, d) * (1.0 - smoothstep(0.62, 0.78, d)); // person, not laptop or desk
+    p.y += sin(uTime * 1.7) * 0.07 * body * (1.0 - uv.y * 0.6);            // breathing
+    p.x += sin(uTime * 0.9) * 0.05 * body * smoothstep(0.45, 0.8, uv.y);   // head sway
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }`;
 const frag = /* glsl */`
@@ -21,7 +25,7 @@ const frag = /* glsl */`
   varying vec2 vUv; varying float vD;
   void main() {
     // hide the stretched triangles that bridge depth discontinuities
-    if (fwidth(vD) > 0.028) discard;
+    if (fwidth(vD) > 0.06) discard;
     vec3 c = texture2D(uMap, vUv).rgb;
     // sink the backdrop into the stage colour so the image edge disappears
     float subject = smoothstep(0.10, 0.28, vD);
@@ -54,11 +58,23 @@ export default function PortraitScene({ zoomRef }) {
     const depth = loader.load('portrait-depth.jpg');
     const geo = new THREE.PlaneGeometry(W, H, small ? 110 : 190, small ? 148 : 254);
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uMap: { value: map }, uDepth: { value: depth }, uScale: { value: DEPTH } },
+      uniforms: { uMap: { value: map }, uDepth: { value: depth }, uScale: { value: DEPTH }, uTime: { value: 0 } },
       vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide,
     });
     const mesh = new THREE.Mesh(geo, mat);
     scene.add(mesh);
+
+    // steam above the mug
+    const sc = document.createElement('canvas'); sc.width = sc.height = 64;
+    const g = sc.getContext('2d'); const grd = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+    grd.addColorStop(0, 'rgba(255,255,255,.9)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    const steamTex = new THREE.CanvasTexture(sc);
+    const steam = Array.from({ length: 7 }, (_, i) => {
+      const m = new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0 });
+      const sp = new THREE.Sprite(m); sp.userData = { t: i / 7, drift: i * 1.7 };
+      scene.add(sp); return sp;
+    });
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(TARGET);
@@ -94,11 +110,22 @@ export default function PortraitScene({ zoomRef }) {
     controls.addEventListener('start', () => { touched = true; });
 
     const clock = new THREE.Clock();
-    let raf;
+    let raf, acc = 0;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (!visible) { clock.getDelta(); return; }
-      clock.getDelta();
+      const dt = Math.min(clock.getDelta(), 0.1);
+      const tt = clock.elapsedTime;
+      mat.uniforms.uTime.value = reduce ? 0 : tt;
+      steam.forEach(sp => {
+        const u = sp.userData;
+        if (!reduce) u.t = (u.t + dt * 0.16) % 1;
+        sp.position.set(7.0 + Math.sin(u.t * 8 + u.drift) * 0.5, -8.2 + u.t * 7.5, 6.8);
+        sp.scale.setScalar(1.2 + u.t * 2.6);
+        sp.material.opacity = Math.sin(u.t * Math.PI) * 0.22;
+      });
+      acc += dt;
+      if (acc > 0.075 && !reduce) { acc = 0; if (Math.random() < 0.85) click(); }
       // gentle idle sway until the visitor takes over
       if (!touched && !reduce) {
         const t = clock.elapsedTime;
@@ -112,6 +139,7 @@ export default function PortraitScene({ zoomRef }) {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect(); controls.dispose();
+      steam.forEach(sp => sp.material.dispose()); steamTex.dispose();
       geo.dispose(); mat.dispose(); map.dispose(); depth.dispose();
       renderer.dispose(); renderer.domElement.remove();
     };
