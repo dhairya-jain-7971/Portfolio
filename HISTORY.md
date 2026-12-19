@@ -4,6 +4,9 @@ How this portfolio got from a static page to what it is now. Newest first.
 
 ## 19 Dec 2026: React rebuild, four redesigns, a real 3D character
 
+**3D model refined.**
+The mesh was smoothed (Taubin) and reduced to 90k faces (2.3 MB, down from 6.9 MB). The portrait is now painted onto the front per pixel in the shader, instead of per vertex, so the face and jersey are as sharp as the art; a per-vertex visibility weight keeps it off hidden and side surfaces. Model colours on the sides and back were colour-corrected and the teal rim light replaced with a neutral one. Still open: the back of the head is the model's guess, the mug is merged with the hand, no moving fingers.
+
 **`5cd7468` Real 3D character model (GLB).**
 Ran an image-to-3D model (TripoSR) on the portrait, on CPU. The mesh was reoriented and its faces flipped, then the portrait was projected onto the front so the face and jersey keep their colours. Result: `public/models/character.glb` (6.9 MB, ~173k vertices). Viewer: `CharacterModel.jsx` (360° orbit, zoom, reset, breathing, mug steam, typing clicks). Known limits: grainy clay-like face, hallucinated back of the head, mug merged with the right hand, no moving fingers.
 

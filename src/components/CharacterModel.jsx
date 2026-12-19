@@ -27,18 +27,31 @@ export default function CharacterModel({ zoomRef, onError }) {
     renderer.domElement.setAttribute('aria-label', '3D model of Dhairya Jain at a laptop. Drag to rotate, use the buttons to zoom.');
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x303038, 1.3));
-    const key = new THREE.DirectionalLight(0xfff6ea, 2.2); key.position.set(3, 5, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x2dd4bf, 1.1); rim.position.set(-5, 3, -4); scene.add(rim);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x55555c, 1.7));
+    const key = new THREE.DirectionalLight(0xfff6ea, 1.6); key.position.set(3, 5, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xdfe9f0, 0.9); rim.position.set(-5, 3, -4); scene.add(rim);
 
     const group = new THREE.Group(); scene.add(group);
     let mat, geo;
+    const portrait = new THREE.TextureLoader().load('portrait.jpg');
+    portrait.colorSpace = THREE.SRGBColorSpace; portrait.anisotropy = 8;
     new GLTFLoader().load('models/character.glb', (gltf) => {
       if (disposed) return;
       gltf.scene.traverse((o) => {
         if (o.isMesh) {
           geo = o.geometry;
-          mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0 });
+          mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
+          // Paint the portrait onto the front of the model per pixel. Vertex alpha says how much
+          // each point is seen by the portrait's camera; elsewhere the model's own colour shows.
+          mat.onBeforeCompile = (sh) => {
+            sh.uniforms.uPortrait = { value: portrait };
+            sh.vertexShader = sh.vertexShader
+              .replace('#include <common>', '#include <common>\nvarying vec2 vProjUv;')
+              .replace('#include <begin_vertex>', '#include <begin_vertex>\nvProjUv = vec2((451.0594 + 516.6257 * position.x) / 896.0, 1.0 - (1117.5964 - 508.7864 * position.y) / 1200.0);');
+            sh.fragmentShader = sh.fragmentShader
+              .replace('#include <common>', '#include <common>\nuniform sampler2D uPortrait;\nvarying vec2 vProjUv;')
+              .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pow(diffuseColor.rgb, vec3(2.2));\ndiffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uPortrait, vProjUv).rgb, smoothstep(0.15, 0.6, vColor.a));');
+          };
           o.material = mat;
         }
       });
@@ -121,7 +134,7 @@ export default function CharacterModel({ zoomRef, onError }) {
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect(); controls.dispose();
       steam.forEach(sp => sp.material.dispose()); steamTex.dispose();
-      geo?.dispose(); mat?.dispose();
+      geo?.dispose(); mat?.dispose(); portrait.dispose();
       renderer.dispose(); renderer.domElement.remove();
     };
   }, [zoomRef, onError]);
