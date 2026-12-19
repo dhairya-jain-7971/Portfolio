@@ -3,10 +3,10 @@ export const email = 'dhairyajain7971@gmail.com';
 export const resume = 'Dhairya-Jain-Resume.pdf';
 
 export const socials = [
-  { key: 'gh', label: 'GitHub', href: GITHUB },
-  { key: 'li', label: 'LinkedIn', href: 'https://www.linkedin.com/in/dhairya-jain-80b278312/' },
-  { key: 'lc', label: 'LeetCode', href: 'https://leetcode.com/u/dhairya_jain_7971/' },
-  { key: 'ig', label: 'Instagram', href: 'https://www.instagram.com/dhairya_jn_07/' },
+  { key: 'gh', label: 'GitHub', handle: 'dhairya-jain-7971', href: GITHUB },
+  { key: 'li', label: 'LinkedIn', handle: 'in/dhairya-jain', href: 'https://www.linkedin.com/in/dhairya-jain-80b278312/' },
+  { key: 'lc', label: 'LeetCode', handle: 'dhairya_jain_7971', href: 'https://leetcode.com/u/dhairya_jain_7971/' },
+  { key: 'ig', label: 'Instagram', handle: '@dhairya_jn_07', href: 'https://www.instagram.com/dhairya_jn_07/' },
 ];
 
 export const about = {

@@ -4,9 +4,12 @@ import About from './components/About.jsx';
 import Skills from './components/Skills.jsx';
 import Achievements from './components/Achievements.jsx';
 import Contact from './components/Contact.jsx';
+import Backdrop from './components/Backdrop.jsx';
 
 export default function App() {
   return (
+    <>
+    <Backdrop />
     <main>
       <Hero />
       <Work />
@@ -15,5 +18,6 @@ export default function App() {
       <Achievements />
       <Contact />
     </main>
+    </>
   );
 }
