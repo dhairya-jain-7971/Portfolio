@@ -29,8 +29,6 @@ export const skills = [
   { k: 'Tools & fundamentals', items: ['Git & GitHub', 'Vitest', 'Figma', 'Razorpay APIs', 'DSA', 'OOP', 'DBMS', 'OS', 'Computer networks'] },
 ];
 
-// Every image below is a real screen from the project: Asha Awaaz screens come from its README,
-// Pay-pipeline screens were captured from the app running locally in its offline simulator mode.
 export const projects = [
   {
     id: 'asha', title: 'Asha Awaaz', category: 'Voice-first health PWA',
@@ -43,12 +41,6 @@ export const projects = [
       'Containerised with Docker Compose, deployed on Render and Vercel, covered by Vitest tests',
     ],
     stack: ['React', 'Node.js', 'MongoDB', 'IndexedDB', 'Docker', 'Vitest'],
-    shots: [
-      { src: 'projects/asha-1-awaaz.png', alt: 'Asha Awaaz home screen in Hindi: a greeting, a high-risk follow-up alert and a large microphone button' },
-      { src: 'projects/asha-2-session-risk.png', alt: 'Asha Awaaz voice session reading back an extracted visit and flagging risk' },
-      { src: 'projects/asha-3-mareez.png', alt: 'Asha Awaaz patient list with pregnancy progress and visit status' },
-    ],
-    shotNote: 'Screens from the project README.',
   },
   {
     id: 'pay', title: 'Pay-pipeline', category: 'Agentic commerce with a policy diode',
@@ -61,11 +53,6 @@ export const projects = [
       'Every action recorded in an HMAC-signed, hash-chained audit trail',
     ],
     stack: ['Python', 'FastAPI', 'LlamaIndex', 'SQLite', 'Razorpay'],
-    shots: [
-      { src: 'projects/pay-guardrails.jpg', alt: 'Pay-pipeline guardrails screen: per-transaction ceiling, approval threshold, cumulative spend cap and allowed categories' },
-      { src: 'projects/pay-audit.jpg', alt: 'Pay-pipeline audit chain: hash-chained, HMAC-signed ledger with success, pending and denied events' },
-    ],
-    shotNote: 'Captured from the app running locally in simulator mode.',
   },
 ];
 

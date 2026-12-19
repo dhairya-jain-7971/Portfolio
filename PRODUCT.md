@@ -66,3 +66,8 @@ No product-specific standard was stated. Defaults apply: keyboard operable, redu
 - Palette: ink #101010, ivory #F3F0E9, muted teal #65B8A6, grey #92918D (on ink) / #5E5C57 (on ivory). Dark and light sections alternate deliberately.
 - Type: Instrument Serif (display) + Instrument Sans (text). No mono costume.
 - Project imagery must be genuine: README screens or captures of the real app. Captions say where each came from.
+
+## Update: clean all-dark (current, supersedes everything above)
+- No 3D character, no screenshots, no typing sound. The user asked for these to be removed.
+- Backgrounds stay dark: #08110F / #0D1A18 (black-green), ivory text #ECEAE3, muted teal #65B8A6 accent, grey #93A19C.
+- Instrument Serif + Instrument Sans; typographic hero with a very large name.

@@ -2,9 +2,12 @@
 
 How this portfolio got from a static page to what it is now. Newest first.
 
-## 19 Dec 2026: React rebuild, five redesigns, a real 3D character
+## 19 Dec 2026: React rebuild, five redesigns, a 3D character (later removed)
 
-**Premium editorial redesign (current).**
+**Clean, all-dark, no 3D, no screenshots (current).**
+On request, every screenshot, the 3D model (GLB, depth portrait, Three.js) and the typing-sound toggle that went with it were removed, and `three` was uninstalled. Backgrounds are now two dark greens (`#08110F` and `#0D1A18`) alternating by section, with ivory text and muted teal accents; Contact is dark too. The hero is purely typographic: a very large stacked name, a lede, CTAs, email and a facts strip. Projects are clean two-column case studies (title, category, links | problem, what I built, stack).
+
+**Premium editorial redesign (superseded the same day).**
 Ink (`#101010`) and ivory (`#F3F0E9`) sections alternate on purpose, with muted teal (`#65B8A6`) as the one accent; Instrument Serif with Instrument Sans. Hero: stacked name, lede, CTAs, a facts strip, and the 3D character on a walnut desk with cast shadows, pointer-follow and a faded edge into the page. Work became two different case-study compositions built from real screens: Asha Awaaz phones from its README on a teal field (plus the live demo, asha-awaaz-seven.vercel.app), and Pay-pipeline screens captured from the app running locally in simulator mode (guardrails and the audit ledger). About is a large pull quote with a fact ledger, Skills a five-column index, Recognition large typographic rows, Contact a teal closing block. The brief's art.jpg / lavender-hair character was not used: art.jpg is no longer in the project and the jersey character was the latest explicit choice. Blinking and finger typing need a rigged model; see the GLB notes below.
 
 **3D model refined.**
@@ -38,7 +41,8 @@ The old static HTML/CSS/JS page became a React 18 + Vite + Three.js app with a G
 2. Minimal black and white with a smooth 3D character.
 3. Burgundy / cream / charcoal / lavender / coral editorial (UI generator brief).
 4. Obsidian Editorial from Stitch.
-5. Premium editorial: ink / ivory / muted teal (current).
+5. Premium editorial: ink / ivory / muted teal, with real screenshots and the 3D character.
+6. Clean all-dark green, typographic, no 3D and no screenshots (current).
 
 ### Decisions worth remembering
 - Never fabricate achievements, projects, screenshots or metrics.

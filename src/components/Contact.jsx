@@ -4,7 +4,7 @@ import { ArrowUpRight } from './Icons.jsx';
 export default function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Let’s talk.</h2>
+      <h2 id="contact-h">Let’s <em>talk.</em></h2>
       <p className="contact-sub">Internships, projects, or a hackathon team that needs one more person.</p>
       <a className="mail" href={`mailto:${email}`}>{email}</a>
       <ul className="contact-links">
