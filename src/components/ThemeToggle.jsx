@@ -1,30 +1,28 @@
-import { useState } from 'react';
+import { flushSync } from 'react-dom';
 
-// Every visit opens in dark (no attribute, so no flash). Light sets <html data-theme="light">
-// for the rest of the visit; the choice is intentionally not remembered.
-const BG = { dark: '#0A0A0A', light: '#F3F0E7' };
-const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-let animTimer;
-
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState(current);
-
+export default function ThemeToggle({ light, onChange }) {
   const toggle = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
     const root = document.documentElement;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      root.classList.add('theme-anim');
-      clearTimeout(animTimer);
-      animTimer = setTimeout(() => root.classList.remove('theme-anim'), 650);
+    const apply = () => {
+      if (light) delete root.dataset.theme;
+      else root.dataset.theme = 'light';
+      document.querySelector('link[rel="icon"]').href = light ? 'dj-dark.svg' : 'dj-light.svg';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#0C0D0D' : '#F4EFE3');
+      flushSync(() => onChange(!light));
+      window.dispatchEvent(new Event('themechange'));
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+    } else if (document.startViewTransition) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+      document.body.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
     }
-    if (next === 'light') root.dataset.theme = 'light';
-    else delete root.dataset.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BG[next]);
-    window.dispatchEvent(new Event('themechange'));
-    setTheme(next);
   };
 
-  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+  const label = light ? 'Switch to dark theme' : 'Switch to light theme';
   return (
     <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
       <svg className="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">

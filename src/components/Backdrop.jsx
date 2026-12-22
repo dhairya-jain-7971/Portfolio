@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from '../hooks';
 
 // Page-wide living background: slow aurora glows plus a dot grid lit by a spotlight that
 // follows the pointer. Pure CSS animation; the pointer only updates two custom properties.
 export default function Backdrop() {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   useEffect(() => {
     const el = ref.current;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (reduce) return;
     let raf = 0, x = window.innerWidth / 2, y = window.innerHeight / 3;
     const onMove = (e) => {
       x = e.clientX; y = e.clientY;
@@ -21,7 +23,7 @@ export default function Backdrop() {
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     return () => { window.removeEventListener('pointermove', onMove); document.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); };
-  }, []);
+  }, [reduce]);
   return (
     <div className="backdrop" ref={ref} aria-hidden="true">
       <span className="aura aura-1" />

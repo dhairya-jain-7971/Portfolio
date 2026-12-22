@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 
+export function useReducedMotion() {
+  const [query] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)'));
+  const [reduce, setReduce] = useState(query.matches);
+  useEffect(() => {
+    const update = () => setReduce(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, [query]);
+  return reduce;
+}
+
 // Reveal once when scrolled into view. Content is visible by default; the class only arms the
 // animation after mount, so nothing stays hidden if JS or IntersectionObserver is unavailable.
 export function useReveal(threshold = 0.15) {

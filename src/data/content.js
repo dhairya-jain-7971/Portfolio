@@ -10,20 +10,31 @@ export const socials = [
 ];
 
 export const about = {
-  quote: 'I like problems where the interesting part is the edge case.',
-  text: 'Third-year CS student with hands-on experience building end-to-end web apps and ML systems: offline-first apps, multi-language voice input, secure backends, and agent systems with real guardrails.',
+  quote: 'I like problems where the interesting part is the',
+  emphasis: 'edge case.',
+  text: "I'm a third-year computer science student in Solapur. I build full-stack apps and ML systems. My projects include a multilingual voice app for health workers and a checkout system that keeps an AI agent on a budget.",
   facts: [
-    { k: 'Studying', v: 'BTech CSE, Walchand Institute of Technology, Solapur' },
-    { k: 'CGPA', v: '9.24', accent: true },
-    { k: 'Looking for', v: 'SWE and ML internships' },
-    { k: 'Speaks', v: 'English, Hindi' },
-    { k: 'Also', v: 'Discord and YouTube community management' },
+    { k: 'Studying', icon: 'edu', v: 'BTech CSE', detail: 'Walchand Institute of Technology, Solapur' },
+    { k: 'CGPA', icon: 'star', v: '9.24' },
+    { k: 'Languages', icon: 'chat', v: 'English & Hindi' },
+    { k: 'Community management', icon: 'people', v: 'Discord & YouTube' },
   ],
-  // each line restates something the projects below actually do
   pillars: [
-    { k: 'Reliability', v: 'Offline-first sync, idempotent payments, signed webhooks and tamper-evident audit logs.' },
-    { k: 'Intelligence', v: 'Speech-to-text and LLM agents, kept behind deterministic rules that a model cannot talk past.' },
-    { k: 'Engineering', v: 'End to end: React, Node, FastAPI, MongoDB and SQLite, containerised with Docker and tested with Vitest.' },
+    {
+      title: 'Reliability', icon: 'shield',
+      text: 'What if the network drops during a visit? Asha Awaaz saves the record on the device and syncs it when the connection returns.',
+      labels: ['Offline', 'Queued', 'Synced'],
+    },
+    {
+      title: 'Intelligence', icon: 'chip',
+      text: 'Asha Awaaz reads back what it heard before saving. In Pay-pipeline, a separate policy engine checks every purchase the AI agent proposes.',
+      labels: ['AI agent', 'Policy check', 'Decision'],
+    },
+    {
+      title: 'Engineering', icon: 'code',
+      text: 'I build interfaces in React and APIs with Node.js and FastAPI. I use MongoDB and SQLite for storage, Docker for packaging and Vitest for tests.',
+      labels: ['React', 'API', 'Database'],
+    },
   ],
 };
 

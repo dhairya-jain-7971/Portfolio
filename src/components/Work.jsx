@@ -16,7 +16,14 @@ function Head({ p, n }) {
   );
 }
 
-const Built = ({ p }) => <ul className="built">{p.built.map(b => <li key={b}>{b}</li>)}</ul>;
+function Built({ p }) {
+  return (
+    <details className="project-details">
+      <summary>Engineering details<span className="visually-hidden"> for {p.title}</span></summary>
+      <ul className="built">{p.built.map(b => <li key={b}>{b}</li>)}</ul>
+    </details>
+  );
+}
 
 function Meta({ p }) {
   return (

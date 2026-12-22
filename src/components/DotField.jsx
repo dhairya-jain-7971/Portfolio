@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from '../hooks';
 
-// A quiet field of dots behind the hero. Dots near the cursor drift away and light up in teal;
+// A quiet field of dots behind the hero. Dots near the cursor drift away and light up in the accent colour;
 // a slow wave moves across the rest. Static under reduced motion, paused when offscreen.
 export default function DotField() {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, dpr = 1, dots = [], raf = 0, visible = true;
+    let w = 0, h = 0, dpr = 1, dots = [], raf = 0;
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
-    const GAP = window.innerWidth < 700 ? 24 : 30;
     // dot colours follow the theme variables
     let accent = '101,184,166', fg = '236,234,227';
     const readColors = () => {
@@ -27,7 +27,9 @@ export default function DotField() {
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots = [];
+      const GAP = window.innerWidth < 700 ? 24 : 30;
       for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y });
+      if (reduce) draw(0);
     };
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h);
@@ -44,7 +46,7 @@ export default function DotField() {
         ctx.beginPath(); ctx.arc(px, py, 1.1 + near * 1.3, 0, Math.PI * 2); ctx.fill();
       }
     };
-    const loop = (t) => { raf = requestAnimationFrame(loop); if (visible) draw(t); };
+    const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
     const onMove = (e) => { const r = canvas.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top; };
     const onLeave = () => { mouse.tx = -9999; mouse.ty = -9999; };
 
@@ -52,15 +54,20 @@ export default function DotField() {
     readColors();
     window.addEventListener('themechange', readColors);
     const ro = new ResizeObserver(build); ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(canvas);
-    if (reduce) draw(0); else raf = requestAnimationFrame(loop);
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerleave', onLeave);
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) raf = requestAnimationFrame(loop);
+    });
+    if (!reduce) {
+      io.observe(canvas);
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerleave', onLeave);
+    }
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
       window.removeEventListener('themechange', readColors);
       window.removeEventListener('pointermove', onMove); document.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduce]);
   return <canvas className="dotfield" ref={ref} aria-hidden="true" />;
 }

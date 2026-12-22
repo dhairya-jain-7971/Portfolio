@@ -1,0 +1,103 @@
+:root { --header-height: 76px; --glass: 32, 32, 32; --highlight: #ffffff36; }
+[data-theme="light"] { --glass: 247, 244, 236; --highlight: #fff; }
+
+.site-nav {
+  --inset: clamp(16px, 3vw, 32px);
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter) var(--inset);
+  white-space: nowrap;
+  border-radius: 0;
+  isolation: isolate;
+}
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(130px 65px at var(--shine,25%) 0%, #ffffff20, transparent),
+    linear-gradient(165deg,#ffffff12,transparent 55%,#ffffff08), rgba(var(--glass), .77);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(var(--ivory-rgb), .16);
+  box-shadow: inset 0 1px 1px var(--highlight), inset 0 -1px 2px #ffffff21, 0 9px 24px -10px #0005;
+}
+.site-nav a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .nav-logo[aria-current] { color: var(--teal); }
+.nav-title { position: absolute; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 600; }
+.nav-title::before { content: ""; width: 17px; height: 17px; background: var(--teal); }
+.nav-logo { position: absolute; left: 23px; width: 39px; visibility: hidden; opacity: 0; transform: scale(.7); }
+.nav-logo svg { display: block; }
+.nav-links { display: flex; margin-left: auto; gap: 32px; font-size: 16px; font-weight: 500; }
+.nav-links a { position: relative; padding: 9px 0; border-radius: 28px; }
+.site-nav .theme-toggle {
+  position: static;
+  flex: none;
+  margin-left: max(20px, var(--gutter) - var(--inset) - 42px);
+}
+.site-nav.floating {
+  top: 19px;
+  height: 62px;
+  width: min(478px, calc(100% - 20px));
+  padding-inline: 23px 12px;
+  border-radius: 36px;
+}
+.floating::before { opacity: 1; }
+.floating .nav-title { visibility: hidden; opacity: 0; transform: translateY(-6px); }
+.floating .nav-logo { visibility: visible; opacity: 1; transform: none; }
+.floating .nav-links { gap: 2px; font-size: 15px; }
+.floating .nav-links a { padding-inline: 16px; }
+.nav-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: rgba(var(--ivory-rgb), .1);
+  box-shadow: inset 0 1px 1px var(--highlight);
+}
+:root .floating .theme-toggle {
+  margin-left: 21px;
+  background: linear-gradient(160deg,#ffffff1c,#0001);
+  box-shadow: 0 2px 3px #0002, inset 0 1px var(--highlight);
+}
+@media (max-width: 800px) {
+  :root { --header-height: 72px; }
+  .nav-title { display: none; }
+  .nav-links { margin-left: 0; gap: clamp(10px,3.6vw,24px); font-size: 14px; }
+  .site-nav .theme-toggle, :root .floating .theme-toggle { margin-left: auto; }
+  .site-nav.floating { width: min(386px, calc(100% - 20px)); top: 12px; height: 54px; padding-inline: 62px 9px; }
+  .floating .nav-logo { left: 16px; width: 34px; }
+  .floating .nav-links { font-size: 14px; }
+  .floating .nav-links a { padding-inline: 10px; }
+  .floating .theme-toggle { width: 36px; height: 36px; }
+}
+@media (max-width: 445px) {
+  .site-nav.floating { width: min(320px, calc(100% - 20px)); padding-inline: 46px 7px; }
+  .floating .nav-logo { left: 12px; width: 29px; }
+  .floating .nav-links { font-size: 13px; }
+  .floating .nav-links a { padding-inline: 7px; }
+}
+@media (max-width: 355px) {
+  .floating .nav-links { font-size: 12px; }
+  .floating .nav-links a { padding-inline: 5px; }
+  .floating .theme-toggle { width: 31px; height: 31px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav { transition: width .5s var(--out), padding .5s var(--out), top .5s var(--out), height .5s var(--out), border-radius .4s var(--out); }
+  .site-nav::before { transition: opacity .32s ease; }
+  .nav-title, .nav-logo { transition: opacity .14s, transform .2s var(--out), visibility .14s; }
+  .floating .nav-logo, .site-nav:not(.floating) .nav-title { transition-delay: .18s; }
+  .nav-links { transition: gap .5s var(--out), font-size .45s var(--out); }
+  .nav-links a { transition: padding .5s var(--out), background-color .25s, color .25s; }
+  .site-nav .theme-toggle { transition: margin .5s var(--out), width .5s var(--out), height .5s var(--out), box-shadow .3s; }
+}
